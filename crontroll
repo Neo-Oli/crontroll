@@ -67,7 +67,7 @@ get_command() {
     echo -n "echo \$\$ > \"$lock\" && "
     echo -n "(echo \"starting cronjob \$\$\";"
     echo -n "$escaped_command;"
-    echo -n "echo cronjob finished;)"
+    echo -n "echo cronjob finished with exit code \$?;)"
     # Disable logger by creating a file called .NAME-nolog
     if [ ! -f ."$1"-nolog ]; then
         #shellcheck disable=SC2059
